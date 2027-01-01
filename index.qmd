@@ -20,7 +20,7 @@ My research examines how the labor market and the healthcare system interact, an
 
 Previously, I served for two years as a Research Associate at the National University of Singapore.
 
-I present my research in cities around the world; see my [schedule](schedule.qmd) and feel free to reach out to chat over coffee or a meal.
+I present my research in cities around the world. See my [schedule](schedule.qmd) and feel free to reach out to chat over coffee or a meal.
 </div>
 
 <a href="assets/CV.pdf" class="cv-button" target="_blank">CV</a>
