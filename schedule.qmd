@@ -59,9 +59,17 @@ var scheduleEvents = [
   margin-top: 0.2rem; padding: 0.1rem 0.3rem; font-size: 0.7rem; line-height: 1.35;
   background-color: var(--c-accent-light); border-left: 3px solid var(--c-accent-orange); border-radius: 2px;
 }
+.cal-abbr, .cal-city { display: none; }
+@media (max-width: 1199px) {
+  .cal-table td { padding: 0.05rem; text-align: center; }
+  .cal-event { display: block; padding: 0.1rem 0; border-left: 0; font-size: min(0.65rem, 2.9vw); white-space: nowrap; }
+  .cal-full { display: none; }
+  .cal-abbr, .cal-city { display: block; }
+  .cal-city { font-size: min(0.6rem, 2.4vw); font-weight: 400; }
+}
 @media (max-width: 600px) {
-  .cal-table td { height: 3.25rem; padding: 0.15rem; text-align: center; }
-  .cal-event { height: 0.4rem; padding: 0; border-left: 0; background-color: var(--c-accent-orange); text-indent: -999em; }
+  #schedule-calendar { margin: 0 calc(50% - 50vw + 0.5rem); }
+  .cal-table td { height: 4rem; }
 }
 </style>
 
@@ -153,7 +161,14 @@ var scheduleEvents = [
 
       events.forEach(function (ev) {
         if (date < ev.start || date > ev.end) return;
-        var tag = titleElement(ev, 'div', ev.short);
+        var parts = ev.short.match(/^([^\s,]+).*?(?:\((.+)\))?$/);
+        var tag = titleElement(ev, 'div', '');
+        [['cal-full', ev.short], ['cal-abbr', parts[1]], ['cal-city', parts[2] || '']].forEach(function (item) {
+          var span = document.createElement('span');
+          span.className = item[0];
+          span.textContent = item[1];
+          tag.appendChild(span);
+        });
         tag.className = 'cal-event';
         tag.title = ev.title + placeText(ev);
         td.appendChild(tag);
