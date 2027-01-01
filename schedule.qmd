@@ -5,10 +5,10 @@ title: "Schedule"
 ```{=html}
 <script>
 var scheduleEvents = [
-  { start: "2027-01-12", title: "IPR Seminar: Federal Statistics Research Data Center Information Session", short: "IPR Seminar (OSU)", place: "The Ohio State University", url: "https://ipr.osu.edu/events/ipr-seminar-series-federal-statistics-research-data-center-information-session" },
+  { start: "2027-01-12", title: "IPR Seminar: Federal Statistics Research Data Center Information Session", short: "IPR Seminar (Columbus)", place: "Columbus", url: "https://ipr.osu.edu/events/ipr-seminar-series-federal-statistics-research-data-center-information-session" },
   { start: "2027-04-01", end: "2027-04-05", title: "Midwest Economics Association", short: "MEA (Indianapolis)", place: "Indianapolis", url: "https://mea.sites.grinnell.edu/" },
   { start: "2027-04-19", end: "2027-04-27", title: "Western Economic Association International", short: "WEAI (Seoul)", place: "Seoul, South Korea", url: "https://www.weai.org/" },
-  { start: "2027-04-28", end: "2027-04-30", title: "Industries of Ideas Convening", short: "IofI Convening (DC)", place: "Washington, DC" }
+  { start: "2027-04-28", end: "2027-04-30", title: "Industries of Ideas Convening", short: "IofI Convening (DC)", place: "Washington, DC", url: "https://industriesofideas.ai/event/industries-of-ideas-convening-2027/" }
 ];
 </script>
 ```
