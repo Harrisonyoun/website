@@ -19,9 +19,12 @@ The Ohio State University
 My research examines how the labor market and the healthcare system interact, and how advances in AI shape human capital and labor market outcomes.
 
 Previously, I served for two years as a Research Associate at the National University of Singapore.
+
+My [schedule](schedule.qmd) takes me to several cities for presentations; please feel free to reach out for coffee or a meal.
 </div>
 
 <a href="assets/CV.pdf" class="cv-button" target="_blank">CV</a>
+<a href="schedule.html" class="cv-button">Schedule</a>
 
 ::: {.about-links}
 <a href="https://scholar.google.com/citations?hl=en&user=GyMw0H0AAAAJ" aria-label="Google Scholar"><i class="bi bi-mortarboard-fill"></i></a>

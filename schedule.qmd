@@ -1,0 +1,175 @@
+---
+title: "Schedule"
+---
+
+```{=html}
+<script>
+var scheduleEvents = [
+  { start: "2027-01-12", title: "IPR Seminar: Federal Statistics Research Data Center Information Session", short: "IPR Seminar (OSU)", place: "The Ohio State University", url: "https://ipr.osu.edu/events/ipr-seminar-series-federal-statistics-research-data-center-information-session" },
+  { start: "2027-04-01", end: "2027-04-05", title: "Midwest Economics Association", short: "MEA (Indianapolis)", place: "Indianapolis" },
+  { start: "2027-04-19", end: "2027-04-27", title: "Seoul, South Korea" },
+  { start: "2027-04-28", end: "2027-04-30", title: "Industries of Ideas Convening", short: "IofI Convening (DC)", place: "Washington, DC" }
+];
+</script>
+```
+
+## Upcoming
+
+```{=html}
+<div id="schedule-list"></div>
+```
+
+## Calendar
+
+```{=html}
+<div id="schedule-calendar">
+  <div class="cal-header">
+    <button type="button" id="cal-prev" aria-label="Previous month">&lsaquo;</button>
+    <span id="cal-title" aria-live="polite"></span>
+    <button type="button" id="cal-next" aria-label="Next month">&rsaquo;</button>
+  </div>
+  <table class="cal-table" aria-labelledby="cal-title">
+    <thead>
+      <tr>
+        <th scope="col">Sun</th><th scope="col">Mon</th><th scope="col">Tue</th><th scope="col">Wed</th>
+        <th scope="col">Thu</th><th scope="col">Fri</th><th scope="col">Sat</th>
+      </tr>
+    </thead>
+    <tbody id="cal-body"></tbody>
+  </table>
+</div>
+
+<style>
+#schedule-list li { margin-bottom: 0.6em; }
+.cal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.75rem; }
+#cal-title { font-family: var(--font-heading); font-weight: 700; font-size: 1.1rem; }
+.cal-header button {
+  width: 2.25rem; height: 2.25rem; font-size: 1.25rem; line-height: 1;
+  color: var(--c-accent-orange); background: transparent;
+  border: 1px solid var(--c-border); border-radius: 4px;
+}
+.cal-header button:hover { background-color: var(--c-accent-light); }
+.cal-table { width: 100%; table-layout: fixed; border-collapse: collapse; background: var(--c-card-bg); }
+.cal-table th { padding: 0.4rem 0; font-size: 0.75rem; font-weight: 700; text-align: center; }
+.cal-table td { height: 5rem; padding: 0.3rem; vertical-align: top; font-size: 0.8rem; border: 1px solid var(--c-border); }
+.cal-day { display: inline-block; min-width: 1.6rem; line-height: 1.6rem; text-align: center; border-radius: 50%; }
+.cal-today .cal-day { color: #ffffff; background-color: var(--c-accent-orange); font-weight: 700; }
+.cal-event {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+  margin-top: 0.2rem; padding: 0.1rem 0.3rem; font-size: 0.7rem; line-height: 1.35;
+  background-color: var(--c-accent-light); border-left: 3px solid var(--c-accent-orange); border-radius: 2px;
+}
+@media (max-width: 600px) {
+  .cal-table td { height: 3.25rem; padding: 0.15rem; text-align: center; }
+  .cal-event { height: 0.4rem; padding: 0; border-left: 0; background-color: var(--c-accent-orange); text-indent: -999em; }
+}
+</style>
+
+<script>
+(function () {
+  var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July',
+                'August', 'September', 'October', 'November', 'December'];
+
+  function toDate(text) {
+    var p = text.split('-').map(Number);
+    return new Date(p[0], p[1] - 1, p[2]);
+  }
+
+  function formatRange(a, b) {
+    var left = MONTHS[a.getMonth()].slice(0, 3) + ' ' + a.getDate();
+    var right = MONTHS[b.getMonth()].slice(0, 3) + ' ' + b.getDate();
+    if (a.getFullYear() !== b.getFullYear()) {
+      return left + ', ' + a.getFullYear() + ' – ' + right + ', ' + b.getFullYear();
+    }
+    if (a.getMonth() !== b.getMonth()) return left + ' – ' + right + ', ' + b.getFullYear();
+    if (a.getDate() !== b.getDate()) return left + '–' + b.getDate() + ', ' + b.getFullYear();
+    return left + ', ' + a.getFullYear();
+  }
+
+  function placeText(ev) { return ev.place ? ', ' + ev.place : ''; }
+
+  function titleElement(ev, tagName, text) {
+    var el = document.createElement(ev.url ? 'a' : tagName);
+    if (ev.url) {
+      el.href = ev.url;
+      el.target = '_blank';
+      el.rel = 'noopener';
+    }
+    el.textContent = text;
+    return el;
+  }
+
+  var events = scheduleEvents.map(function (ev) {
+    return { start: toDate(ev.start), end: toDate(ev.end || ev.start), title: ev.title, short: ev.short || ev.title, place: ev.place, url: ev.url };
+  }).sort(function (a, b) { return a.start - b.start || a.end - b.end; });
+
+  var now = new Date();
+  var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+
+  function renderList() {
+    var box = document.getElementById('schedule-list');
+    var upcoming = events.filter(function (ev) { return ev.end >= today; });
+    if (!upcoming.length) {
+      box.textContent = 'To be updated.';
+      return;
+    }
+    var ul = document.createElement('ul');
+    upcoming.forEach(function (ev) {
+      var li = document.createElement('li');
+      var when = document.createElement('strong');
+      when.textContent = formatRange(ev.start, ev.end);
+      li.appendChild(when);
+      li.appendChild(document.createTextNode(': '));
+      li.appendChild(titleElement(ev, 'span', ev.title));
+      li.appendChild(document.createTextNode(placeText(ev)));
+      ul.appendChild(li);
+    });
+    box.appendChild(ul);
+  }
+
+  var shown = new Date(today.getFullYear(), today.getMonth(), 1);
+
+  function renderCalendar() {
+    var year = shown.getFullYear(), month = shown.getMonth();
+    var offset = shown.getDay();
+    var days = new Date(year, month + 1, 0).getDate();
+    var body = document.getElementById('cal-body');
+    document.getElementById('cal-title').textContent = MONTHS[month] + ' ' + year;
+    body.textContent = '';
+
+    for (var cell = 0; cell < Math.ceil((offset + days) / 7) * 7; cell++) {
+      if (cell % 7 === 0) body.appendChild(document.createElement('tr'));
+      var td = document.createElement('td');
+      body.lastChild.appendChild(td);
+      var n = cell - offset + 1;
+      if (n < 1 || n > days) continue;
+
+      var date = new Date(year, month, n);
+      var num = document.createElement('span');
+      num.className = 'cal-day';
+      num.textContent = n;
+      td.appendChild(num);
+      if (date.getTime() === today.getTime()) td.className = 'cal-today';
+
+      events.forEach(function (ev) {
+        if (date < ev.start || date > ev.end) return;
+        var tag = titleElement(ev, 'div', ev.short);
+        tag.className = 'cal-event';
+        tag.title = ev.title + placeText(ev);
+        td.appendChild(tag);
+      });
+    }
+  }
+
+  function move(step) {
+    shown = new Date(shown.getFullYear(), shown.getMonth() + step, 1);
+    renderCalendar();
+  }
+
+  document.getElementById('cal-prev').addEventListener('click', function () { move(-1); });
+  document.getElementById('cal-next').addEventListener('click', function () { move(1); });
+  renderList();
+  renderCalendar();
+})();
+</script>
+```

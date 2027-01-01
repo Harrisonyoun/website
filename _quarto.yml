@@ -22,6 +22,8 @@ website:
         text: Research
       - href: notes.qmd
         text: Notes
+      - href: schedule.qmd
+        text: Schedule
 
   page-footer:
     left: "© 2026 Harrison Yongjoon Youn"
