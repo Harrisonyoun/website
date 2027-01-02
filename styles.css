@@ -80,6 +80,12 @@ h1, h2, h3, h4, h5, h6 {
   text-align: justify;
 }
 
+.job-market {
+  color: var(--c-accent-orange);
+  font-size: min(1.15rem, 4.6vw);
+  font-weight: 700;
+}
+
 p:last-child {
   margin-bottom: 0;
 }

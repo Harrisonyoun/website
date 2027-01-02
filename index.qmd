@@ -16,7 +16,9 @@ The Ohio State University
 :::
 
 <div class="contact-simple">
-My research examines how the labor market and the healthcare system interact, and how advances in AI shape human capital and labor market outcomes.
+[I am on the 2027–2028 job market]{.job-market}
+
+Using restricted administrative and matched employer–employee data, I study how the labor market and the healthcare system interact, and how advances in AI shape human capital and labor market outcomes.
 
 Previously, I served for two years as a Research Associate at the National University of Singapore.
 
